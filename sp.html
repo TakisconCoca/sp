@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MI SPACE — TAKIS</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Anton (letras gigantes TAKIS), Oswald (logo MI SPACE), Inter (UI y texto typing), Rajdhani (Galería) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=Oswald:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Configuración base de tipografías y tema oscuro */
+    html,
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050505;
+      overflow-x: hidden;
+    }
+
+    /* Fondo de estudio fotográfico con iluminación suave en el centro */
+    .studio-backdrop {
+      background:
+        radial-gradient(ellipse 65% 58% at 50% 44%, #1a1a1a 0%, #0b0b0b 48%, #040404 100%);
+    }
+
+    /* Tipografía condensada para el encabezado "MI SPACE" */
+    .font-logo {
+      font-family: 'Oswald', sans-serif;
+    }
+
+    /* Tipografía gigante condensada para "TAKIS" detrás de la imagen */
+    .font-hero {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(6rem, 31vw, 25rem);
+      line-height: 0.84;
+      letter-spacing: 0.01em;
+      text-shadow: 0 12px 45px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Animación de entrada para las letras "TAKIS" */
+    @keyframes heroTextReveal {
+      0% {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .hero-text-animate {
+      animation: heroTextReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Animación progresiva de la imagen PNG hasta quedar fija */
+    @keyframes portraitFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+        filter: grayscale(100%) contrast(1.18) brightness(0.6) blur(6px);
+      }
+      45% {
+        opacity: 0.45;
+        filter: grayscale(100%) contrast(1.14) brightness(0.85) blur(2.5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: grayscale(100%) contrast(1.12) brightness(1) blur(0);
+      }
+    }
+
+    .portrait-reveal {
+      opacity: 0;
+      animation: portraitFadeIn 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+      will-change: opacity, transform, filter;
+    }
+
+    /* Botón superior derecho tipo interruptor blanco con brillo exterior */
+    .toggle-pill {
+      box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.65),
+        0 0 6px rgba(255, 255, 255, 0.92),
+        inset 0 1px 2px rgba(255, 255, 255, 1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .toggle-pill:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 26px rgba(255, 255, 255, 0.85),
+        0 0 10px rgba(255, 255, 255, 1);
+    }
+
+    .toggle-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Transición suave del círculo interior del interruptor */
+    .toggle-knob {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Cursor parpadeante del efecto Typing */
+    @keyframes cursorBlink {
+      0%, 49% {
+        opacity: 1;
+      }
+      50%, 100% {
+        opacity: 0;
+      }
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 1.5px;
+      height: 0.95em;
+      margin-left: 2px;
+      vertical-align: -0.1em;
+      background-color: rgba(247, 247, 247, 0.9);
+      animation: cursorBlink 0.9s step-end infinite;
+    }
+
+    /* Barras animadas del control de audio (escala 50%) */
+    @keyframes eqPulse {
+      0%, 100% {
+        transform: scaleY(0.3);
+      }
+      50% {
+        transform: scaleY(1);
+      }
+    }
+
+    .audio-bar {
+      display: block;
+      width: 1.5px;
+      height: 100%;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transform-origin: bottom;
+      transform: scaleY(0.35);
+    }
+
+    .audio-playing .audio-bar {
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+
+    .audio-playing .audio-bar:nth-child(2) {
+      animation-delay: 0.2s;
+      animation-duration: 0.72s;
+    }
+
+    .audio-playing .audio-bar:nth-child(3) {
+      animation-delay: 0.4s;
+      animation-duration: 1.05s;
+    }
+
+    /* Capa sutil de grano cinematográfico */
+    .grain-layer {
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: screen;
+    }
+
+    /* Accesibilidad: respeta la preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      .portrait-reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        filter: grayscale(100%) contrast(1.12);
+      }
+      .hero-text-animate {
+        animation: none;
+        opacity: 1;
+      }
+      .typing-cursor {
+        animation: none;
+      }
+      .audio-playing .audio-bar {
+        animation: none;
+        transform: scaleY(0.75);
+      }
+    }
+
+    /* =========================================================
+       ESTILOS INTEGRADOS DE LA GALERÍA / PORTAFOLIO (SCOPED)
+       ========================================================= */
+    #portfolioOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      background:
+        linear-gradient(120deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.45)),
+        url("https://xatimg.com/image/IvkRZ4PYqkhW.png") center / cover no-repeat;
+      background-color: #111;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #portfolioOverlay.portfolio-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #portfolioOverlay,
+    #portfolioOverlay * {
+      box-sizing: border-box;
+    }
+
+    #portfolioOverlay h1,
+    #portfolioOverlay h2,
+    #portfolioOverlay h3,
+    #portfolioOverlay p {
+      margin: 0;
+    }
+
+    #portfolioOverlay .app {
+      display: flex;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* SIDEBAR */
+    #portfolioOverlay .sidebar {
+      width: 90px;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 50;
+      flex-shrink: 0;
+      overflow-y: auto;
+      padding: 12px 0;
+    }
+
+    #portfolioOverlay .sidebar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #portfolioOverlay .sidebar-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: #fff;
+      opacity: 0.75;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+      pointer-events: none;
+      line-height: 1.1;
+    }
+
+    #portfolioOverlay .sidebar button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.3s, background 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      padding: 0;
+    }
+
+    #portfolioOverlay .sidebar button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    #portfolioOverlay .sidebar svg {
+      width: 18px;
+      height: 18px;
+      fill: #fff;
+      opacity: 0.9;
+    }
+
+    /* MINI DISCO GIRATORIO (conectado al audio principal de MI SPACE) */
+    #portfolioOverlay .music-disc {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: conic-gradient(#111 0%, #333 25%, #111 50%, #333 75%, #111 100%);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s, border-color 0.3s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #portfolioOverlay .music-disc::before {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle, #ff0055 30%, #a80038 100%);
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    #portfolioOverlay .music-disc::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #000;
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    #portfolioOverlay .music-disc:hover {
+      transform: scale(1.1);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframes portfolioSpinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes portfolioRgbGlow {
+      0% { border-color: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+      15% { border-color: #ff00ff; box-shadow: 0 0 15px rgba(255, 0, 255, 0.8); }
+      33% { border-color: #0000ff; box-shadow: 0 0 15px rgba(0, 0, 255, 0.8); }
+      50% { border-color: #00ffff; box-shadow: 0 0 15px rgba(0, 255, 255, 0.8); }
+      66% { border-color: #00ff00; box-shadow: 0 0 15px rgba(0, 255, 0, 0.8); }
+      83% { border-color: #ffff00; box-shadow: 0 0 15px rgba(255, 255, 0, 0.8); }
+      100% { border-color: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.8); }
+    }
+
+    #portfolioOverlay .music-disc.spinning {
+      animation: portfolioSpinDisc 3s linear infinite, portfolioRgbGlow 4s linear infinite;
+    }
+
+    /* CONTENIDO PRINCIPAL DE LA GALERÍA */
+    #portfolioOverlay .content {
+      flex: 1;
+      position: relative;
+      display: flex;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    /* HOME VIEW (MI PORTAFOLIO) */
+    #portfolioOverlay #home-view {
+      width: 100%;
+      height: 100%;
+      padding: 40px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      z-index: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      visibility: visible;
+    }
+
+    #portfolioOverlay #home-view.portfolio-hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      z-index: -1;
+    }
+
+    /* Botón para regresar a la pantalla principal MI SPACE */
+    #portfolioOverlay .return-profile-btn {
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      padding: 9px 18px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      z-index: 15;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: background 0.3s, transform 0.3s, border-color 0.3s;
+    }
+
+    #portfolioOverlay .return-profile-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    #portfolioOverlay .top-section {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin: auto 0;
+      width: 100%;
+    }
+
+    #portfolioOverlay .title {
+      text-align: right;
+      margin-bottom: 20px;
+      opacity: 0;
+    }
+
+    #portfolioOverlay.portfolio-open .title {
+      animation: portfolioSlideIn 0.8s ease-out forwards 0.2s;
+    }
+
+    #portfolioOverlay .title h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(40px, 8vw, 90px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      line-height: 0.9;
+      background: linear-gradient(to bottom right, #ffffff 30%, #a0a0a0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+    }
+
+    #portfolioOverlay .info-container {
+      max-width: 600px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      opacity: 0;
+    }
+
+    #portfolioOverlay.portfolio-open .info-container {
+      animation: portfolioSlideIn 0.8s ease-out forwards 0.4s;
+    }
+
+    #portfolioOverlay .info {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(13px, 1.5vw, 16px);
+      line-height: 1.6;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 15px;
+      border-radius: 8px;
+      border-right: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    #portfolioOverlay .bottom-buttons {
+      margin-top: 40px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      opacity: 0;
+      padding-bottom: 20px;
+    }
+
+    #portfolioOverlay.portfolio-open .bottom-buttons {
+      animation: portfolioSlideUpCenter 0.8s ease-out forwards 0.6s;
+    }
+
+    #portfolioOverlay .platform-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    #portfolioOverlay .platform-buttons button {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 12px 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    #portfolioOverlay .platform-buttons button:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* CONTADOR Y FIRMA */
+    #portfolioOverlay .signature-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #portfolioOverlay .signature {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.8;
+      letter-spacing: 2px;
+    }
+
+    #portfolioOverlay .visit-counter {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      margin-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 5px;
+    }
+
+    /* VISTAS DE GALERÍA */
+    #portfolioOverlay .view-section {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0f0f11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      z-index: 10;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #portfolioOverlay .view-section.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    #portfolioOverlay .gallery-header {
+      text-align: center;
+      margin-bottom: 30px;
+      width: 100%;
+      position: relative;
+      padding-top: 10px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #portfolioOverlay .gallery-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      color: #fff;
+      text-transform: uppercase;
+      padding-left: 0.4em;
+    }
+
+    #portfolioOverlay .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 24px;
+      background-color: #fff;
+      margin-left: 10px;
+      animation: portfolioBlink 1s infinite;
+      vertical-align: middle;
+    }
+
+    /* BOTÓN VOLVER FIJO Y SEGURO DENTRO DE LA GALERÍA */
+    #portfolioOverlay .back-btn {
+      font-family: 'Rajdhani', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: fixed;
+      bottom: 30px;
+      left: 110px;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 13px;
+      z-index: 999;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      transition: 0.3s;
+    }
+
+    #portfolioOverlay .back-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    #portfolioOverlay .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1400px;
+      justify-items: center;
+      padding-bottom: 85px;
+    }
+
+    #portfolioOverlay .gallery-item {
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.4s;
+      background: #2a2a2a;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #portfolioOverlay .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    /* FORMATOS DE GALERÍA */
+    #portfolioOverlay .gallery-grid.pstyle-mode .gallery-item {
+      aspect-ratio: 380 / 100;
+      max-width: 380px;
+    }
+
+    #portfolioOverlay .gallery-grid.sala-mode .gallery-item {
+      aspect-ratio: 16 / 9;
+      max-width: 480px;
+    }
+
+    #portfolioOverlay .gallery-grid.gifs-mode {
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 15px;
+      align-items: start;
+    }
+
+    #portfolioOverlay .gallery-grid.gifs-mode .gallery-item {
+      aspect-ratio: auto;
+      width: auto;
+      height: auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: visible;
+      cursor: default;
+    }
+
+    #portfolioOverlay .gallery-grid.gifs-mode .gallery-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #portfolioOverlay .item-caption {
+      margin-top: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      color: #ccc;
+      text-align: center;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    #portfolioOverlay .gallery-grid:not(.gifs-mode) .gallery-item:hover {
+      transform: scale(1.05);
+    }
+
+    /* VISTA COLORES (PALETAS) */
+    #portfolioOverlay #colores-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0f0f11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 40px 100px 40px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      z-index: 20;
+    }
+
+    #portfolioOverlay #colores-view.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    #portfolioOverlay .colores-content {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    #portfolioOverlay .palette-category {
+      margin-bottom: 40px;
+    }
+
+    #portfolioOverlay .palette-category h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    #portfolioOverlay .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 15px;
+    }
+
+    #portfolioOverlay .color-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #portfolioOverlay .color-box:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    #portfolioOverlay .color-swatch {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      margin-bottom: 10px;
+    }
+
+    #portfolioOverlay .color-code-hex {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    #portfolioOverlay .color-code-rgb {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: #aaa;
+      text-align: center;
+    }
+
+    /* TOAST NOTIFICATION PARA COPIAR */
+    #portfolioOverlay #toast-notification {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      background: rgba(0, 234, 255, 0.92);
+      color: #000;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      transform: translateY(-20px);
+      z-index: 10050;
+      box-shadow: 0 4px 15px rgba(0, 234, 255, 0.4);
+    }
+
+    #portfolioOverlay #toast-notification.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* LIGHTBOX */
+    #portfolioOverlay .lightbox {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 10000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #portfolioOverlay .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #portfolioOverlay .lightbox-img {
+      max-width: 95%;
+      max-height: 80vh;
+      object-fit: contain;
+      box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+
+    #portfolioOverlay .lightbox-close,
+    #portfolioOverlay .lightbox-nav {
+      position: absolute;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #portfolioOverlay .lightbox-close {
+      top: 20px;
+      right: 20px;
+      font-size: 36px;
+      line-height: 1;
+      padding: 6px 12px;
+      z-index: 10010;
+    }
+
+    #portfolioOverlay .lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      z-index: 10010;
+    }
+
+    #portfolioOverlay .lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    #portfolioOverlay .nav-prev { left: 10px; }
+    #portfolioOverlay .nav-next { right: 10px; }
+
+    @keyframes portfolioSlideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes portfolioSlideUpCenter {
+      from { opacity: 0; transform: translate(0, 30px); }
+      to { opacity: 1; transform: translate(0, 0); }
+    }
+
+    @keyframes portfolioBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* RESPONSIVE DE LA GALERÍA */
+    @media (max-width: 900px) {
+      #portfolioOverlay .content { flex-direction: column; }
+      #portfolioOverlay #home-view { padding: 72px 30px 30px 30px; align-items: center; }
+      #portfolioOverlay .top-section { align-items: center; text-align: center; margin-top: 10px; }
+      #portfolioOverlay .title { text-align: center; }
+      #portfolioOverlay .info-container {
+        text-align: center;
+        align-items: center;
+        border-right: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 20px;
+      }
+      #portfolioOverlay .info {
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #portfolioOverlay .sidebar { width: 65px; gap: 8px; }
+      #portfolioOverlay .sidebar button { width: 34px; height: 34px; }
+      #portfolioOverlay .sidebar svg { width: 16px; height: 16px; }
+      #portfolioOverlay .music-disc { width: 34px; height: 34px; }
+      #portfolioOverlay .sidebar-label { font-size: 8px; }
+      #portfolioOverlay #home-view { padding: 68px 20px 80px 20px; }
+      #portfolioOverlay .return-profile-btn { top: 16px; left: 16px; padding: 7px 14px; font-size: 11px; }
+      #portfolioOverlay .title h1 { letter-spacing: 2px; margin-right: 0; }
+      #portfolioOverlay .bottom-buttons { margin-top: 30px; gap: 20px; }
+      #portfolioOverlay .platform-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+        max-width: 320px;
+      }
+      #portfolioOverlay .platform-buttons button {
+        padding: 10px 5px;
+        font-size: 13px;
+        min-width: 0;
+        width: 100%;
+      }
+      #portfolioOverlay .view-section { padding: 24px 14px; }
+      #portfolioOverlay #colores-view { padding: 24px 16px 100px 16px; }
+      #portfolioOverlay .gallery-header { flex-direction: column; gap: 15px; margin-bottom: 20px; }
+      #portfolioOverlay .back-btn { bottom: 20px; left: 80px; }
+      #portfolioOverlay .gallery-title { font-size: 20px; letter-spacing: 0.2em; padding-left: 0; }
+      #portfolioOverlay .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+        padding: 0 4px 85px 4px;
+      }
+      #portfolioOverlay .lightbox-nav { padding: 15px 8px; background: rgba(0, 0, 0, 0.5); }
+      #portfolioOverlay #toast-notification { top: 10px; right: 10px; font-size: 12px; padding: 10px 15px; }
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-[#f7f7f7] selection:bg-white selection:text-black">
+
+  <!-- Contenedor principal de pantalla completa -->
+  <main class="relative w-full min-h-[100dvh] studio-backdrop overflow-hidden flex flex-col justify-between">
+
+    <!-- Filtro SVG inline para textura de grano cinematográfico (sin base64 ni URLs externas) -->
+    <svg class="grain-layer fixed inset-0 w-full h-full z-40" aria-hidden="true">
+      <filter id="studioGrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#studioGrain)" />
+    </svg>
+
+    <!-- Viñeta oscura en bordes para profundidad fotográfica -->
+    <div
+      class="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_42%,rgba(0,0,0,0.82)_100%)]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- =========================================================
+         ENCABEZADO (Izquierda: MI SPACE | Derecha: Botón + Galería)
+         ========================================================= -->
+    <header class="relative z-30 w-full flex items-start justify-between px-6 sm:px-10 md:px-14 pt-6 sm:pt-8 md:pt-10">
+
+      <!-- Texto superior izquierdo que reemplaza "DRAMA OWNS" -->
+      <a
+        href="#inicio"
+        class="font-logo text-lg sm:text-xl md:text-2xl font-semibold uppercase tracking-[0.06em] text-neutral-100/95 hover:text-white transition-colors select-none pt-1"
+      >
+        MI SPACE
+      </a>
+
+      <!-- Único elemento en la parte derecha: botón interruptor + etiqueta "Galería" -->
+      <div class="flex flex-col items-center gap-2">
+        <!-- Abre la vista integrada de Galería / Portafolio sin interrumpir la música principal -->
+        <a
+          id="galleryToggleBtn"
+          href="#galeria"
+          role="switch"
+          aria-checked="true"
+          aria-label="Abrir la Galería y Portafolio"
+          class="toggle-pill relative w-14 h-7 sm:w-16 sm:h-8 rounded-full bg-white flex items-center px-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-black"
+        >
+          <!-- Círculo interior oscuro alineado a la derecha como en la imagen -->
+          <span
+            id="galleryToggleKnob"
+            class="toggle-knob block w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#121212] translate-x-7 sm:translate-x-8 shadow-inner"
+          ></span>
+        </a>
+
+        <!-- Etiqueta inferior del botón para señalar la galería -->
+        <a
+          href="#galeria"
+          id="galleryLabelLink"
+          class="text-xs sm:text-[13px] leading-none font-medium tracking-[0.12em] uppercase text-neutral-200/90 hover:text-white transition-colors select-none"
+        >
+          Galería
+        </a>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         ZONA CENTRAL: Letras gigantes "TAKIS" detrás + Imagen PNG
+         ========================================================= -->
+    <section
+      id="inicio"
+      class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
+      aria-label="Presentación principal de MI SPACE"
+    >
+      <!-- CAPA TRASERA (z-10): Texto gigante "TAKIS" centrado -->
+      <div class="relative z-10 w-full flex items-center justify-center -mt-10 sm:-mt-8 md:-mt-6 px-2">
+        <h1 class="font-hero hero-text-animate uppercase text-[#f7f7f7] text-center whitespace-nowrap m-0">
+          TAKIS
+        </h1>
+      </div>
+
+      <!-- CAPA FRONTAL (z-20): Imagen PNG centrada con aparición gradual y fija -->
+      <div class="absolute inset-x-0 bottom-0 z-20 flex justify-center items-end px-2">
+        <img
+          id="profilePortrait"
+          src="https://xatimg.com/image/tyJ1JWrX7vtT.png"
+          alt="Imagen principal de perfil en MI SPACE"
+          class="portrait-reveal block w-auto max-w-[92vw] sm:max-w-[78vw] md:max-w-[66vw] max-h-[74dvh] sm:max-h-[82dvh] md:max-h-[88dvh] object-contain object-bottom"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <!-- Degradado inferior para fundir la base de la imagen PNG con el fondo oscuro -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-32 md:h-40 bg-gradient-to-t from-[#050505] via-[#050505]/65 to-transparent"
+        aria-hidden="true"
+      ></div>
+    </section>
+
+    <!-- =========================================================
+         PIE DE PÁGINA: Frase inferior centrada con efecto Typing
+         ========================================================= -->
+    <footer class="relative z-30 w-full flex items-end justify-center px-14 sm:px-10 md:px-14 pb-5 sm:pb-8 md:pb-10 pointer-events-none">
+      <div
+        id="typingWrapper"
+        class="pointer-events-auto max-w-[92vw] sm:max-w-xl md:max-w-2xl text-center bg-black/25 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none px-3 py-1.5 sm:p-0 rounded-lg opacity-0 transition-opacity duration-700"
+      >
+        <p class="m-0 text-[10px] sm:text-[11px] md:text-xs font-medium tracking-[0.05em] text-neutral-100/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] min-h-[1.5em]">
+          <span id="typingText" aria-live="polite"></span><span class="typing-cursor" aria-hidden="true"></span>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Elemento de audio (Dropbox convertido a raw=1 para reproducción directa, con respaldo dl=1) -->
+    <audio id="bgMusic" preload="auto" loop playsinline>
+      <source
+        src="https://www.dropbox.com/scl/fi/nqoebjh48j13ncgnmazgu/in-the-pool.mp3?rlkey=x8ogcg0ubpxq0x6hhdecvrchy&amp;st=hr210809&amp;raw=1"
+        type="audio/mpeg"
+      />
+      <source
+        src="https://www.dropbox.com/scl/fi/nqoebjh48j13ncgnmazgu/in-the-pool.mp3?rlkey=x8ogcg0ubpxq0x6hhdecvrchy&amp;st=hr210809&amp;dl=1"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- Control minimalista inferior izquierdo reducido al 50% (con área táctil ampliada invisible) -->
+    <button
+      id="audioToggleBtn"
+      type="button"
+      aria-label="Reproducir música"
+      aria-pressed="false"
+      title="Haz clic en la pantalla para reproducir o usa este botón para pausar"
+      class="fixed bottom-4 left-4 sm:bottom-8 sm:left-10 md:left-14 z-30 h-[18px] min-w-[18px] px-1.5 rounded-full border border-white/15 bg-black/50 backdrop-blur-sm text-neutral-200/90 hover:text-white hover:border-white/35 hover:bg-white/10 transition-all flex items-center justify-center gap-1 cursor-pointer focus:outline-none focus:ring-1 focus:ring-white/50 before:content-[''] before:absolute before:-inset-2"
+    >
+      <!-- Ícono de sonido apagado / en espera -->
+      <svg
+        id="audioIconOff"
+        class="w-2 h-2 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+
+      <!-- Barras animadas visibles cuando la canción está sonando -->
+      <span id="audioEqOn" class="hidden items-end gap-[1.5px] h-[7px] shrink-0" aria-hidden="true">
+        <span class="audio-bar"></span>
+        <span class="audio-bar"></span>
+        <span class="audio-bar"></span>
+      </span>
+
+      <span id="audioLabel" class="hidden sm:inline text-[6px] leading-none font-medium uppercase tracking-[0.14em]">
+        Sonido
+      </span>
+    </button>
+
+    <!-- =========================================================
+         VISTA INTEGRADA: GALERÍA / PORTAFOLIO (sin audio duplicado)
+         ========================================================= -->
+    <div id="portfolioOverlay" role="dialog" aria-modal="true" aria-label="Galería y Portafolio de MI SPACE">
+      <!-- TOAST NOTIFICATION -->
+      <div id="toast-notification" role="status" aria-live="polite">¡Copiado!</div>
+
+      <div class="app">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="sidebar-item">
+            <button id="btn-pcback" type="button" title="Pcback Clásico" aria-label="Pcback Clásico">
+              <svg viewBox="-2 -2 28 28"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" /></svg>
+            </button>
+            <span class="sidebar-label">Pcback</span>
+          </div>
+          <div class="sidebar-item">
+            <button id="btn-pstyle" type="button" title="Pstyle Clásico" aria-label="Pstyle Clásico">
+              <svg viewBox="-2 -2 28 28"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" /></svg>
+            </button>
+            <span class="sidebar-label">Pstyle</span>
+          </div>
+          <div class="sidebar-item">
+            <button id="btn-pcback-gif" type="button" title="Pcback Gif" aria-label="Pcback Gif">
+              <svg viewBox="-2 -2 28 28"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" /></svg>
+            </button>
+            <span class="sidebar-label">Pcback Gif</span>
+          </div>
+          <div class="sidebar-item">
+            <button id="btn-pstyle-gif" type="button" title="Pstyle Gif" aria-label="Pstyle Gif">
+              <svg viewBox="-2 -2 28 28"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" /></svg>
+            </button>
+            <span class="sidebar-label">Pstyle Gif</span>
+          </div>
+          <div class="sidebar-item">
+            <button id="btn-sala" type="button" title="Sala" aria-label="Sala">
+              <svg viewBox="-2 -2 28 28"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" /></svg>
+            </button>
+            <span class="sidebar-label">Sala</span>
+          </div>
+          <div class="sidebar-item">
+            <button id="btn-gifs" type="button" title="GIFS" aria-label="GIFS">
+              <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5z" /></svg>
+            </button>
+            <span class="sidebar-label">Gifs</span>
+          </div>
+          <!-- DISCO GIRATORIO (controla la música principal de MI SPACE) -->
+          <div class="sidebar-item" style="margin-top: 5px;">
+            <div class="music-disc" id="music-disc" role="button" tabindex="0" title="Pausar/Reproducir Música principal" aria-label="Pausar o reanudar música principal"></div>
+            <span class="sidebar-label">Música</span>
+          </div>
+        </aside>
+
+        <div class="content">
+          <!-- VISTA HOME DEL PORTAFOLIO -->
+          <div id="home-view">
+            <button type="button" class="return-profile-btn" id="btn-return-profile" aria-label="Volver al perfil MI SPACE">
+              ← MI SPACE
+            </button>
+            <div class="top-section">
+              <div class="title"><h1>MI PORTAFOLIO</h1></div>
+              <div class="info-container">
+                <div id="game-description" class="info">
+                  <strong>¡Hola! Bienvenido...</strong><br /><br />
+                  Este es un espacio donde las ideas se toman en serio. Aquí encontrarás proyectos creados con creatividad y dedicación, pensado para conectar, comunicar y funcionar de verdad. Gracias por estar aquí; si algo te hace decir “esto es justo lo que buscaba”, entonces ya vamos por buen camino.
+                </div>
+              </div>
+            </div>
+            <div class="bottom-buttons">
+              <div class="platform-buttons">
+                <button type="button" id="btn-colores">Colores</button>
+                <button type="button" onclick="window.open('https://www.flickr.com/photos/takisdesign/', '_blank', 'noopener,noreferrer')">Flickr</button>
+              </div>
+              <div class="signature-block">
+                <div class="signature">тaкιѕ™</div>
+                <div id="visit-counter" class="visit-counter">Cargando...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISTA GALERÍA POR CATEGORÍA -->
+          <div id="gallery-view" class="view-section">
+            <button type="button" class="back-btn" id="btn-back">← Volver</button>
+            <div class="gallery-header">
+              <div class="gallery-title-container">
+                <span id="gallery-title-text" class="gallery-title"></span><span class="typing-cursor"></span>
+              </div>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+          </div>
+
+          <!-- VISTA PALETA DE COLORES -->
+          <div id="colores-view">
+            <button type="button" class="back-btn" id="btn-back-colores">← Volver</button>
+
+            <div class="colores-content">
+              <h2 style="font-family: 'Rajdhani', sans-serif; font-size: clamp(20px, 3vw, 28px); font-weight: 600; text-align: center; color: #e0e0e0; margin-bottom: 30px; letter-spacing: 1px; line-height: 1.4; text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin-top: 20px;">
+                Paleta de Colores
+              </h2>
+              <p style="text-align: center; color: #ccc; margin-bottom: 40px; font-family: 'Inter', sans-serif; font-size: 14px;">
+                Haz clic en cualquier color para copiar su código automáticamente.
+              </p>
+
+              <div id="palettes-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIGHTBOX -->
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+          <button type="button" class="lightbox-nav nav-prev" id="prev-img" aria-label="Imagen anterior">&#10094;</button>
+          <img src="" alt="Vista completa" class="lightbox-img" id="lightbox-img" />
+          <button type="button" class="lightbox-nav nav-next" id="next-img" aria-label="Siguiente imagen">&#10095;</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================
+     * 1. CONFIGURACIÓN RÁPIDA (EDITA AQUÍ FÁCILMENTE)
+     * =========================================================
+     */
+
+    // Cambia esta frase por la frase exacta que quieres que aparezca escribiéndose abajo.
+    // Puedes agregar una sola frase o varias separadas por comas.
+    const FRASES_TYPING = [
+      "No todo lo que duele te destruye; parte de ello te limpia y te prepara."
+    ];
+
+    // Velocidad del efecto typing (en milisegundos)
+    const VELOCIDAD_ESCRITURA = 85;
+    const VELOCIDAD_BORRADO = 45;
+    const PAUSA_AL_TERMINAR = 2800;
+    const PAUSA_ANTES_DE_REPETIR = 600;
+    // Cambia a true si prefieres que la frase se borre y vuelva a escribirse en bucle
+    const REPETIR_TYPING = false;
+
+    // Configuración de la música de fondo (volumen entre 0.0 y 1.0)
+    const VOLUMEN_MUSICA = 0.7;
+    const REPETIR_MUSICA = true;
+
+    /**
+     * =========================================================
+     * 2. RESPALDO AUTOMÁTICO PARA LA IMAGEN PNG
+     * =========================================================
+     */
+    const IMAGEN_RESPALDOS = [
+      "https://xatimg.com/image/tyJ1JWrX7vtT",
+      "https://xatimg.com/image/tyJ1JWrX7vtT.jpg",
+      "https://xatimg.com/image/tyJ1JWrX7vtT.webp",
+      "https://placehold.co/650x900/0a0a0a/e5e5e5?text=TU+PNG+AQUI"
+    ];
+
+    (function setupPortraitFallback() {
+      try {
+        const portrait = document.getElementById("profilePortrait");
+        if (!portrait) return;
+
+        let fallbackIndex = 0;
+
+        function loadNextFallback() {
+          if (fallbackIndex < IMAGEN_RESPALDOS.length) {
+            const nextSrc = IMAGEN_RESPALDOS[fallbackIndex];
+            fallbackIndex += 1;
+            portrait.src = nextSrc;
+          }
+        }
+
+        portrait.addEventListener("error", loadNextFallback);
+
+        // Si la imagen ya falló antes de registrar el listener, intenta el siguiente respaldo
+        if (portrait.complete && portrait.naturalWidth === 0) {
+          loadNextFallback();
+        }
+      } catch (err) {
+        console.error("Error al configurar el respaldo de la imagen:", err);
+      }
+    })();
+
+    /**
+     * =========================================================
+     * 3. EFECTO TYPING (APARECE CENTRADO TRAS LA ANIMACIÓN)
+     * =========================================================
+     */
+    (function setupTypingEffect() {
+      try {
+        const wrapper = document.getElementById("typingWrapper");
+        const target = document.getElementById("typingText");
+        const portrait = document.getElementById("profilePortrait");
+        if (!target || !FRASES_TYPING.length) return;
+
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let hasStarted = false;
+
+        function tick() {
+          const currentPhrase = FRASES_TYPING[phraseIndex];
+
+          if (!isDeleting) {
+            // Escribe una letra más
+            charIndex += 1;
+            target.textContent = currentPhrase.slice(0, charIndex);
+
+            if (charIndex >= currentPhrase.length) {
+              // Deja la frase fija centrada en la parte inferior si no se repite
+              if (!REPETIR_TYPING) {
+                return;
+              }
+              // Mantiene la frase completa visible un momento antes de volver a escribirla
+              isDeleting = true;
+              setTimeout(tick, PAUSA_AL_TERMINAR);
+              return;
+            }
+            setTimeout(tick, VELOCIDAD_ESCRITURA);
+          } else {
+            // Borra una letra para repetir el efecto suavemente
+            charIndex -= 1;
+            target.textContent = currentPhrase.slice(0, Math.max(0, charIndex));
+
+            if (charIndex <= 0) {
+              isDeleting = false;
+              phraseIndex = (phraseIndex + 1) % FRASES_TYPING.length;
+              setTimeout(tick, PAUSA_ANTES_DE_REPETIR);
+              return;
+            }
+            setTimeout(tick, VELOCIDAD_BORRADO);
+          }
+        }
+
+        function startTyping() {
+          if (hasStarted) return;
+          hasStarted = true;
+          if (wrapper) {
+            wrapper.classList.remove("opacity-0");
+            wrapper.classList.add("opacity-100");
+          }
+          setTimeout(tick, 180);
+        }
+
+        // Espera a que termine la animación de aparición de la imagen PNG
+        const prefersReducedMotion =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (portrait && !prefersReducedMotion) {
+          portrait.addEventListener("animationend", startTyping, { once: true });
+          // Respaldo de seguridad (0.35s delay + 3.2s animación = 3.55s)
+          setTimeout(startTyping, 3700);
+        } else {
+          setTimeout(startTyping, 400);
+        }
+      } catch (err) {
+        console.error("Error en el efecto typing:", err);
+      }
+    })();
+
+    /**
+     * =========================================================
+     * 4. INTERACCIÓN DEL BOTÓN INTERRUPTOR "GALERÍA"
+     * =========================================================
+     */
+    (function setupGalleryButton() {
+      try {
+        const btn = document.getElementById("galleryToggleBtn");
+        const knob = document.getElementById("galleryToggleKnob");
+        const labelLink = document.getElementById("galleryLabelLink");
+        const overlay = document.getElementById("portfolioOverlay");
+        const returnProfileBtn = document.getElementById("btn-return-profile");
+
+        if (!btn || !knob || !overlay) return;
+
+        // Mueve visualmente el círculo del interruptor al abrir/cerrar la galería
+        function setToggleState(isActive) {
+          btn.setAttribute("aria-checked", String(isActive));
+          if (isActive) {
+            knob.classList.remove("translate-x-0");
+            knob.classList.add("translate-x-7", "sm:translate-x-8");
+          } else {
+            knob.classList.remove("translate-x-7", "sm:translate-x-8");
+            knob.classList.add("translate-x-0");
+          }
+        }
+
+        function openPortfolio() {
+          overlay.classList.add("portfolio-open");
+          document.body.style.overflow = "hidden";
+          setToggleState(false);
+        }
+
+        function closePortfolio() {
+          overlay.classList.remove("portfolio-open");
+          document.body.style.overflow = "";
+          setToggleState(true);
+          if (typeof window.__resetPortfolioView === "function") {
+            window.__resetPortfolioView();
+          }
+        }
+
+        function handleGalleryClick(event) {
+          event.preventDefault();
+          openPortfolio();
+        }
+
+        btn.addEventListener("click", handleGalleryClick);
+        if (labelLink) {
+          labelLink.addEventListener("click", handleGalleryClick);
+        }
+        if (returnProfileBtn) {
+          returnProfileBtn.addEventListener("click", closePortfolio);
+        }
+
+        // Expone utilidades para la navegación con tecla Escape
+        window.__closePortfolio = closePortfolio;
+        window.__isPortfolioOpen = function () {
+          return overlay.classList.contains("portfolio-open");
+        };
+      } catch (err) {
+        console.error("Error al configurar el botón de galería:", err);
+      }
+    })();
+
+    /**
+     * =========================================================
+     * 5. MÚSICA DE FONDO ÚNICA (INICIA AL HACER CLIC EN LA PANTALLA)
+     * =========================================================
+     */
+    (function setupBackgroundMusic() {
+      try {
+        const audio = document.getElementById("bgMusic");
+        const toggleBtn = document.getElementById("audioToggleBtn");
+        const iconOff = document.getElementById("audioIconOff");
+        const eqOn = document.getElementById("audioEqOn");
+        const label = document.getElementById("audioLabel");
+        const musicDisc = document.getElementById("music-disc");
+
+        if (!audio || !toggleBtn) return;
+
+        // Aplica la configuración inicial de bucle y volumen
+        const targetVolume = Math.max(0, Math.min(1, VOLUMEN_MUSICA));
+        audio.loop = REPETIR_MUSICA;
+        audio.volume = 0;
+
+        let fadeTimer = null;
+        let hasStartedByClick = false;
+        let userPaused = false;
+
+        function clearFade() {
+          if (fadeTimer !== null) {
+            clearInterval(fadeTimer);
+            fadeTimer = null;
+          }
+        }
+
+        // Sincroniza tanto el botón minimalista como el disco giratorio de la galería
+        function updateAudioUI(isPlaying) {
+          toggleBtn.setAttribute("aria-pressed", String(isPlaying));
+          toggleBtn.setAttribute(
+            "aria-label",
+            isPlaying ? "Pausar música" : "Reproducir música"
+          );
+
+          if (isPlaying) {
+            toggleBtn.classList.add("audio-playing");
+            if (iconOff) iconOff.classList.add("hidden");
+            if (eqOn) {
+              eqOn.classList.remove("hidden");
+              eqOn.classList.add("flex");
+            }
+            if (label) label.textContent = "Sonando";
+            if (musicDisc) musicDisc.classList.add("spinning");
+          } else {
+            toggleBtn.classList.remove("audio-playing");
+            if (iconOff) iconOff.classList.remove("hidden");
+            if (eqOn) {
+              eqOn.classList.add("hidden");
+              eqOn.classList.remove("flex");
+            }
+            if (label) label.textContent = "Sonido";
+            if (musicDisc) musicDisc.classList.remove("spinning");
+          }
+        }
+
+        // Desvanecimiento suave al subir el volumen
+        function fadeInVolume() {
+          clearFade();
+          audio.volume = 0;
+          const step = targetVolume / 18;
+          fadeTimer = setInterval(function () {
+            const nextVol = Math.min(targetVolume, audio.volume + step);
+            audio.volume = nextVol;
+            if (nextVol >= targetVolume) {
+              clearFade();
+            }
+          }, 60);
+        }
+
+        function playAudio() {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(function () {
+                fadeInVolume();
+                updateAudioUI(true);
+              })
+              .catch(function (err) {
+                console.warn("No se pudo iniciar el audio automáticamente:", err);
+                updateAudioUI(false);
+              });
+          } else {
+            fadeInVolume();
+            updateAudioUI(true);
+          }
+        }
+
+        function pauseAudio() {
+          clearFade();
+          audio.pause();
+          updateAudioUI(false);
+        }
+
+        function toggleMainMusic() {
+          if (audio.paused) {
+            userPaused = false;
+            hasStartedByClick = true;
+            playAudio();
+          } else {
+            userPaused = true;
+            pauseAudio();
+          }
+        }
+
+        // Inicia la canción al hacer clic en cualquier parte de la pantalla
+        function handleScreenClick(event) {
+          if (hasStartedByClick || userPaused) return;
+          // Evita conflicto si el primer clic es directamente en el botón de sonido o el disco
+          if (toggleBtn.contains(event.target)) return;
+          if (musicDisc && musicDisc.contains(event.target)) return;
+
+          hasStartedByClick = true;
+          playAudio();
+        }
+
+        document.addEventListener("click", handleScreenClick);
+
+        // Botón minimalista para pausar o reanudar manualmente
+        toggleBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          toggleMainMusic();
+        });
+
+        // Disco giratorio de la galería enlazado exactamente a la misma canción principal
+        if (musicDisc) {
+          musicDisc.addEventListener("click", function (event) {
+            event.stopPropagation();
+            toggleMainMusic();
+          });
+          musicDisc.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              event.stopPropagation();
+              toggleMainMusic();
+            }
+          });
+        }
+
+        // Sincroniza el estado visual si el navegador pausa o reanuda el audio externamente
+        audio.addEventListener("play", function () {
+          updateAudioUI(true);
+        });
+        audio.addEventListener("pause", function () {
+          updateAudioUI(false);
+        });
+        audio.addEventListener("error", function (err) {
+          console.error("Error al cargar el archivo de audio:", err);
+          updateAudioUI(false);
+        });
+      } catch (err) {
+        console.error("Error al configurar la música de fondo:", err);
+      }
+    })();
+
+    /**
+     * =========================================================
+     * 6. MÓDULO INTEGRADO DE GALERÍA / PORTAFOLIO (SIN AUDIO PROPIO)
+     * =========================================================
+     */
+    (function setupPortfolioModule() {
+      try {
+        const galleryData = {
+          pcback: [
+            "https://xatimg.com/image/NtNCnm7NU4Lz.png", "https://xatimg.com/image/JeZSmszlJXlT.png", "https://xatimg.com/image/1vKPsHkPp31h.png", "https://xatimg.com/image/5larWIscFUtn.png",
+            "https://xatimg.com/image/2022Fb6bOQEW.png", "https://xatimg.com/image/IaSFJJvxPjXK.png", "https://xatimg.com/image/DNEoNFWI3M7R.png", "https://xatimg.com/image/ImUpp9LhtUrE.jpg",
+            "https://xatimg.com/image/VJbUatWn2YbQ.png", "https://xatimg.com/image/x33X34jFuFid.png", "https://xatimg.com/image/5d8tVxz1zyhQ.png", "https://xatimg.com/image/ZcnSIW05zwoT.png",
+            "https://xatimg.com/image/5hMq4fK69TcO.png", "https://xatimg.com/image/osQW0e1dZa9M.png", "https://xatimg.com/image/ohVj8MC4s5LJ.png", "https://xatimg.com/image/lQc2FFhsbIDk.png",
+            "https://xatimg.com/image/1sJ8qWb8nBp2.png", "https://xatimg.com/image/9ZEMty2xZrMI.png", "https://xatimg.com/image/8haXSfyonHFW.png", "https://xatimg.com/image/aLTPMGUD2xEa.png",
+            "https://xatimg.com/image/yrbCO6jdznpG.png", "https://xatimg.com/image/V0MNZeUYAOFx.png", "https://xatimg.com/image/9cz19CwbRIn4.png", "https://xatimg.com/image/dU7P3bYNHDTt.png",
+            "https://xatimg.com/image/bea8Tn50DLDZ.png", "https://xatimg.com/image/JOvbNKaVlUfi.png", "https://xatimg.com/image/SH2zuMTdN4DZ.png", "https://xatimg.com/image/VjfjepstyyXB.png",
+            "https://xatimg.com/image/hFOWpTNFfGc5.png", "https://xatimg.com/image/pSff0LNR7rKg.jpg", "https://xatimg.com/image/V8bqKrVwNmUU.png", "https://xatimg.com/image/21ZH3V2wFgEU.png",
+            "https://xatimg.com/image/nuxRajJvELNp.png", "https://xatimg.com/image/U56awY1ivaYN.png", "https://xatimg.com/image/Y8o8SVUQSnHi.png", "https://xatimg.com/image/KCJQ5Hbbe14z.png",
+            "https://xatimg.com/image/1a4PwQ4iOR04.png", "https://xatimg.com/image/QAJE5GAORtDe.png", "https://xatimg.com/image/RorcZO4x4MVn.png", "https://xatimg.com/image/sZv6pyQVs3Mx.png",
+            "https://xatimg.com/image/QDtHY07WHUt8.png", "https://xatimg.com/image/U0sodGoiHHGK.png", "https://xatimg.com/image/mzUpTzUyArhf.png"
+          ],
+          pstyle: [
+            "https://xatimg.com/image/yLs7WiqxFOZU.png", "https://xatimg.com/image/e9MHA8fv2AkU.png", "https://xatimg.com/image/MXWmNQGrfucv.png", "https://xatimg.com/image/SCLbNRgrdWtB.png",
+            "https://xatimg.com/image/Ff1hV1hdVKuZ.png", "https://xatimg.com/image/C9INICGnySPD.png", "https://xatimg.com/image/Wvzy8k6rSFRw.png", "https://xatimg.com/image/sPdijVec37Uy.png",
+            "https://xatimg.com/image/lLJzlMJs2a3F.png", "https://xatimg.com/image/c1xgasTgX8wd.png", "https://xatimg.com/image/FgQNrOn0ph5q.png", "https://xatimg.com/image/5K2vxCysHhnU.png",
+            "https://xatimg.com/image/mcu49o8RLNHW.png", "https://xatimg.com/image/tiwhN2lK7JO6.png", "https://xatimg.com/image/t6LPhVbibCVt.png", "https://xatimg.com/image/ATO2KAuPESSx.png",
+            "https://xatimg.com/image/KfS7ECyYS313.png", "https://xatimg.com/image/oksShLU9nhAg.png", "https://xatimg.com/image/h3GqhfPV57yE.png", "https://xatimg.com/image/5y3ecWvt16Nl.png",
+            "https://xatimg.com/image/ifwPfeDi5Ghy.png", "https://xatimg.com/image/3p3CAfmjnSVm.png", "https://xatimg.com/image/R0V4e75N33RX.png", "https://xatimg.com/image/CWCDPpy2ABDE.png",
+            "https://xatimg.com/image/rBFk1PK9Q4dE.png"
+          ],
+          pcback_gif: [
+            "https://xatimg.com/image/ne72yCicOLUk.gif", "https://xatimg.com/image/xctjWJ42ADQS.gif", "https://xatimg.com/image/6FkFu0dLvnqz.gif", "https://xatimg.com/image/ypZldLQbDAuD.gif",
+            "https://xatimg.com/image/sKAPqKC9YBJF.gif", "https://xatimg.com/image/8Cup48Hcykl3.gif", "https://xatimg.com/image/et3zusULhGVW.gif", "https://xatimg.com/image/bo6caE3lusVR.gif",
+            "https://xatimg.com/image/Qa0asr2TiAx1.gif", "https://xatimg.com/image/YKYaD4tAT5fr.gif", "https://xatimg.com/image/7hrl1nRi0iNE.gif", "https://xatimg.com/image/VP1P6l7CaZC9.gif",
+            "https://xatimg.com/image/Q414jykg1uAb.gif", "https://xatimg.com/image/zP1A1dq0nH2i.gif", "https://xatimg.com/image/TnvX4D4W7634.gif", "https://xatimg.com/image/FOqYHHNdKgot.gif",
+            "https://xatimg.com/image/nOJTL59eouqN.gif", "https://xatimg.com/image/nIzCADiHeoBp.gif", "https://xatimg.com/image/xVJ23R1CRqhu.gif", "https://xatimg.com/image/NMIWjDm3p5d0.gif",
+            "https://xatimg.com/image/XwhdQSTDsekK.gif", "https://xatimg.com/image/otWyofGRtmtC.gif", "https://xatimg.com/image/XUvur4UnmpnQ.gif", "https://xatimg.com/image/PSzAWgUsMUUG.gif",
+            "https://xatimg.com/image/jn7YVrc1nvwO.gif", "https://xatimg.com/image/aupi78O4Qwo7.gif", "https://xatimg.com/image/zoPltMHpM9Wx.gif", "https://xatimg.com/image/I3n7gjzif9bG.gif",
+            "https://xatimg.com/image/nUnYp74Nh2MY.gif", "https://xatimg.com/image/AXfLo8mTfD3Q.gif", "https://xatimg.com/image/dOWwJ8JUlAof.gif", "https://xatimg.com/image/4XIDE1IoMtre.gif",
+            "https://xatimg.com/image/6POlOr9YkwUE.gif", "https://xatimg.com/image/YJAK3sqHODyD.gif", "https://xatimg.com/image/9cfx0OkEfVdt.gif", "https://xatimg.com/image/g314DQh4lyqy.gif",
+            "https://xatimg.com/image/wl3SzwhV5TTr.gif", "https://xatimg.com/image/xxJpQdB6B3xE.gif", "https://xatimg.com/image/Wic4Iz7Zi5CF.gif", "https://xatimg.com/image/CZKfnLi7QBcX.gif",
+            "https://xatimg.com/image/TVH79uIJ0ggG.gif", "https://xatimg.com/image/Cwzafa3KTdLx.gif", "https://xatimg.com/image/RlkSWlMMOIC3.gif", "https://xatimg.com/image/vwg7btBB5Cdn.gif",
+            "https://xatimg.com/image/v6z3S6VR6wUn.gif", "https://xatimg.com/image/XEI8YKILYU7p.gif", "https://xatimg.com/image/UCqkOuCD6NoO.gif", "https://xatimg.com/image/q24nHEftCN6a.gif",
+            "https://xatimg.com/image/XzgvyMFG1eeb.gif", "https://xatimg.com/image/FHquYUeZWMre.gif", "https://xatimg.com/image/RH3loNV86s90.gif", "https://xatimg.com/image/IFWzkDFUJTbj.gif",
+            "https://xatimg.com/image/ktvOOy1e8zPN.gif", "https://xatimg.com/image/wb9LYYKxMFJm.gif", "https://xatimg.com/image/dWZk5PqQ7npW.gif", "https://xatimg.com/image/BBfrKJ3ZkUEc.gif",
+            "https://xatimg.com/image/4WEYsVU9wiYv.gif"
+          ],
+          pstyle_gif: [
+            "https://xatimg.com/image/Dmk2zRhkybGh.gif", "https://xatimg.com/image/BkhDVWtAgoAo.gif", "https://xatimg.com/image/YhoSbYaWo6tY.gif", "https://xatimg.com/image/R1wzzegEgqx1.gif",
+            "https://xatimg.com/image/lQ2q7Plo9PBd.gif", "https://xatimg.com/image/KxkTcpS9drO0.gif", "https://xatimg.com/image/jmiOPKBaZLqg.gif", "https://xatimg.com/image/x7Tb9J8f0lpP.gif",
+            "https://xatimg.com/image/PUY7yG0NOjPB.gif", "https://xatimg.com/image/GPQRCSfOSKYt.gif", "https://xatimg.com/image/xZ7PaMf9D1lm.gif", "https://xatimg.com/image/0N6j0r5NHUV8.gif",
+            "https://xatimg.com/image/TIkCPAN7F24T.gif", "https://xatimg.com/image/PRoMQOSCRPzm.gif", "https://xatimg.com/image/3dULEgRiNfXW.gif", "https://xatimg.com/image/gqSEhTuCtLf4.gif",
+            "https://xatimg.com/image/v0uhk1Q9rLyz.gif", "https://xatimg.com/image/aONaocOVqDWv.gif", "https://xatimg.com/image/nYUoJ4Mhk7GB.gif", "https://xatimg.com/image/WNNNteugKO9b.gif",
+            "https://xatimg.com/image/73hW6Wxzj4hQ.gif", "https://xatimg.com/image/ib20OPQkXEzy.gif", "https://xatimg.com/image/smdWO8HgN00T.gif", "https://xatimg.com/image/XCfm3i91x2ac.gif",
+            "https://xatimg.com/image/po4Vd8jEMZOf.gif", "https://xatimg.com/image/qzqustnRaMAr.gif", "https://xatimg.com/image/q2OjTmEhVVS9.gif", "https://xatimg.com/image/LjtkxXHH3eES.gif",
+            "https://xatimg.com/image/02upuCrNzBtN.gif", "https://xatimg.com/image/QxueGt4CS76V.gif", "https://xatimg.com/image/qo3cZPNp1j1q.gif", "https://xatimg.com/image/bXsvNroaWbvR.gif",
+            "https://xatimg.com/image/FTRPEVI3wYYK.gif", "https://xatimg.com/image/Ij3Xx2mNE0VH.gif", "https://xatimg.com/image/zwVCYHjUowNt.gif", "https://xatimg.com/image/3NaIWLKyc4Lq.gif",
+            "https://xatimg.com/image/GTYTi650Al6s.gif", "https://xatimg.com/image/lhfw1RohYH3v.gif", "https://xatimg.com/image/RPpcn6qTgz5I.gif", "https://xatimg.com/image/rTaJatOIi9de.gif",
+            "https://xatimg.com/image/iISbvwDem6Dq.gif", "https://xatimg.com/image/lWlbcmLiKJy3.gif", "https://xatimg.com/image/lJ3zaWfqjDRS.gif", "https://xatimg.com/image/oYg8uDllsIeQ.gif",
+            "https://xatimg.com/image/u1NMYtAdPlf6.gif", "https://xatimg.com/image/GCq127xsB5zS.gif", "https://xatimg.com/image/kwPhyKBMzjRv.gif"
+          ],
+          sala: [
+            "https://xatimg.com/image/t1gzwlDoliZ3.png", "https://xatimg.com/image/Jgdskbo1bACr.png", "https://xatimg.com/image/pDTlNVaFFgQV.png", "https://xatimg.com/image/sKk2dX6AZONT.png",
+            "https://xatimg.com/image/IHvJ2bbBhl8D.png", "https://xatimg.com/image/NlfruKJYTt4Y.png", "https://xatimg.com/image/PakGjFraZTaQ.png", "https://xatimg.com/image/g25xEk4P4so7.png",
+            "https://xatimg.com/image/A7Hc447BP4hn.png", "https://xatimg.com/image/ltYJ2SyzkzNm.png", "https://xatimg.com/image/XolBIYyv5uWG.png", "https://xatimg.com/image/r8dNAOaT8WgZ.png",
+            "https://xatimg.com/image/SqCFSP6RUb2X.png", "https://xatimg.com/image/NGt7pHNZ3RyJ.png", "https://xatimg.com/image/6FeqxKxK7DGv.png", "https://xatimg.com/image/bIqPWvx2Hnkq.png",
+            "https://xatimg.com/image/dKrq3dUX2gjH.png", "https://xatimg.com/image/VZt3GHEGBXz2.png", "https://xatimg.com/image/Yx9kmmsf0k94.png", "https://xatimg.com/image/KNv9QPyMcLtB.png",
+            "https://xatimg.com/image/YEXTyc1cySAp.png", "https://xatimg.com/image/yqk9vqgsOSw2.png", "https://xatimg.com/image/5XO8ucl8oORG.png", "https://xatimg.com/image/Kh8hVu8mYjNA.png",
+            "https://xatimg.com/image/Z9SvfeDxNUc2.png", "https://xatimg.com/image/ikOSlekDU99v.png", "https://xatimg.com/image/VrdGLXTvyTC9.png", "https://xatimg.com/image/XXFvRYD2f5OJ.png",
+            "https://xatimg.com/image/kOp8buN8N7bX.png", "https://xatimg.com/image/zQAebNSXuxjT.png", "https://xatimg.com/image/mKfyFZgiLJix.png", "https://xatimg.com/image/pKWa4INAblP9.png",
+            "https://xatimg.com/image/SB7B4fjmpdCB.png", "https://xatimg.com/image/ZPwd9GRgue1S.png", "https://xatimg.com/image/ollmZOJlxne0.png", "https://xatimg.com/image/UN3ZRno7J4KG.png",
+            "https://xatimg.com/image/aEpukbmNT7yg.png", "https://xatimg.com/image/jIaMCxFbn2Tt.png", "https://xatimg.com/image/2DQp61Py87V2.png", "https://xatimg.com/image/bZ8KoHeqZvEh.png",
+            "https://xatimg.com/image/CKk74532M0hL.png", "https://xatimg.com/image/X1HaWaXrrLOi.png", "https://xatimg.com/image/InWofNApgiIO.png", "https://xatimg.com/image/fsIAaf3zXatx.png",
+            "https://xatimg.com/image/o31gXa4BXV1e.png", "https://xatimg.com/image/NKpBxCgUS1Ic.png", "https://xatimg.com/image/6KXWpj1zqRMW.png", "https://xatimg.com/image/gpnIT8ASimCV.png",
+            "https://xatimg.com/image/kctRRe8khFVy.png", "https://xatimg.com/image/rHQhug7cG5oo.png", "https://xatimg.com/image/hMIhAagMO8Ke.png", "https://xatimg.com/image/5bNSFdgCOn1X.png",
+            "https://xatimg.com/image/8tPA80PYRuV9.png", "https://xatimg.com/image/2kL43xZRRsSD.png", "https://xatimg.com/image/6ANXV4KsJwDn.png", "https://xatimg.com/image/dISoo7uI5gOj.png",
+            "https://xatimg.com/image/yMWFFlMtXDV5.png", "https://xatimg.com/image/dJcVRyBfmRB1.png", "https://xatimg.com/image/RrvD8teZ2vYG.png", "https://xatimg.com/image/kV6homqu09Jg.png",
+            "https://xatimg.com/image/lsXJMlHi2JFl.png", "https://xatimg.com/image/46tdpRZCrVj5.png", "https://xatimg.com/image/BsDSkt3imAhx.png", "https://xatimg.com/image/jwo9xenoLvqj.png",
+            "https://xatimg.com/image/er1D7CujDSnM.png", "https://xatimg.com/image/Yd4WxPoyeJPc.png", "https://xatimg.com/image/kbGyCgC0oeDl.png", "https://xatimg.com/image/OhfNtx3YOjQN.png",
+            "https://xatimg.com/image/rNaWQDP6JWaN.png", "https://xatimg.com/image/J0k3w9apzoap.png", "https://xatimg.com/image/tVapfVzXfcaR.png", "https://xatimg.com/image/strOhwgirNs2.png",
+            "https://xatimg.com/image/O70FmAmazcgZ.png", "https://xatimg.com/image/hilFgW0ubJLJ.png", "https://xatimg.com/image/Xz0BJHV01vcu.png", "https://xatimg.com/image/oGYppprOwSJf.png",
+            "https://xatimg.com/image/aMnEfffg42eZ.png", "https://xatimg.com/image/bBB8x0FWCwKn.png", "https://xatimg.com/image/pZ2OiWbTmgCE.png", "https://xatimg.com/image/ckU4JxUmkxJv.png",
+            "https://xatimg.com/image/iBZYyymJL4EZ.png", "https://xatimg.com/image/641ACpWMttxS.png", "https://xatimg.com/image/4ze6oGfxeFcL.png", "https://xatimg.com/image/PaBMRZ5iVteJ.png",
+            "https://xatimg.com/image/MO8BkFjm46XS.png", "https://xatimg.com/image/njRLg1qh6rQK.png", "https://xatimg.com/image/eYT7VLMRNj5Q.png", "https://xatimg.com/image/JIMhT07ObU64.png",
+            "https://xatimg.com/image/SLTOjOBxHvme.png", "https://xatimg.com/image/oxfPtCRS4XvV.png", "https://xatimg.com/image/4FFFb92dOXEE.png", "https://xatimg.com/image/HrLTwjCDiaGu.png",
+            "https://xatimg.com/image/asBH5JsuE5Mk.png", "https://xatimg.com/image/0vRzfVVN3MvD.png", "https://xatimg.com/image/ba94AfiGEaWH.png", "https://xatimg.com/image/lx5eaD2CFrfA.png",
+            "https://xatimg.com/image/HiDofgCqFaZu.png", "https://xatimg.com/image/cC739xYz5pPY.png", "https://xatimg.com/image/XIDeW1JOX4Jk.png", "https://xatimg.com/image/VqWEvgCOc8u9.png",
+            "https://xatimg.com/image/SNs1tSbCJOSe.png", "https://xatimg.com/image/kcoxJ4KhnQQE.png", "https://xatimg.com/image/nKHXXdlEqI7V.png", "https://xatimg.com/image/dNqLQs2lphZr.png",
+            "https://xatimg.com/image/xC6RFxJ8oEgM.png", "https://xatimg.com/image/lV1wSE7syT2W.png", "https://xatimg.com/image/qPNoML8OUcru.png", "https://xatimg.com/image/MlWPCQFYqhYx.png",
+            "https://xatimg.com/image/RJZhh8f9kHiq.png", "https://xatimg.com/image/EV2P6eoYZTaJ.png", "https://xatimg.com/image/CtaTODHaDO6j.png", "https://xatimg.com/image/S38T4Dj3oPcs.png",
+            "https://xatimg.com/image/A9XHSM6tmcRv.png", "https://xatimg.com/image/NGNTUzkBcY4u.png", "https://xatimg.com/image/ySHKV5NEvIlb.png", "https://xatimg.com/image/2q8YrYzwks4u.png",
+            "https://xatimg.com/image/zg8AJbM6gNIG.png", "https://xatimg.com/image/ZOkCd4Gc0SM2.png", "https://xatimg.com/image/5BWWNJGR8kOm.png", "https://xatimg.com/image/IjWUHMPHWoDU.png",
+            "https://xatimg.com/image/RRicvptGyQxW.png", "https://xatimg.com/image/7ER58zU5SrzN.png", "https://xatimg.com/image/HDbQpxzw6Rx2.jpg", "https://xatimg.com/image/lO69OX7FSMk9.png",
+            "https://xatimg.com/image/aOahMDjabTSp.jpg", "https://xatimg.com/image/XDm1BG5NZIAx.jpg", "https://xatimg.com/image/rHwl2ejDehxc.png", "https://xatimg.com/image/U1bI0cr6ncsT.png",
+            "https://xatimg.com/image/09yABM2MUX0U.png", "https://xatimg.com/image/ZoXHfXS0LkEa.png", "https://xatimg.com/image/4L6zsIybZFc7.png", "https://xatimg.com/image/sp0YbqjI01jI.png"
+          ],
+          gifs: [
+            { src: "https://xatimg.com/image/108vXs3pGePE.gif", text: "N1" },
+            { src: "https://xatimg.com/image/qH86PRCgaZpt.gif", text: "N2" },
+            { src: "https://xatimg.com/image/Mu7x5v1VCG9i.gif", text: "N3" },
+            { src: "https://xatimg.com/image/xJnnbFGzW6qb.gif", text: "N4" },
+            { src: "https://xatimg.com/image/GwGmjOmvSsjP.gif", text: "N5" },
+            { src: "https://xatimg.com/image/yWHJxwTS7gSB.gif", text: "N6" },
+            { src: "https://xatimg.com/image/G3ZxkkeokGvo.gif", text: "N7" },
+            { src: "https://xatimg.com/image/jk5v7ih7ayj8.gif", text: "N8" },
+            { src: "https://xatimg.com/image/T5VmkYu1hHY7.gif", text: "N9" },
+            { src: "https://xatimg.com/image/yeZO03kiTS8r.gif", text: "N10" },
+            { src: "https://xatimg.com/image/KrbBqJPjw2Py.gif", text: "N12" },
+            { src: "https://xatimg.com/image/amjJozULC2wX.gif", text: "N13" },
+            { src: "https://xatimg.com/image/GKCPtZ3G4Zjr.gif", text: "N14" },
+            { src: "https://xatimg.com/image/opsuPEUWsLMm.gif", text: "N15" },
+            { src: "https://xatimg.com/image/bq2gSHEFis5h.gif", text: "N17" },
+            { src: "https://xatimg.com/image/AfhiLb7AjtbO.gif", text: "N18" },
+            { src: "https://xatimg.com/image/vizYuI3zhfr4.gif", text: "N19" },
+            { src: "https://xatimg.com/image/OA5eXMGU666T.gif", text: "N20" },
+            { src: "https://xatimg.com/image/Dk7oZQbztEih.gif", text: "N21" },
+            { src: "https://xatimg.com/image/nPMdFftXVUcT.gif", text: "N22" },
+            { src: "https://xatimg.com/image/D84eRsmTiVCL.gif", text: "N23" },
+            { src: "https://xatimg.com/image/zRNsPN1ynFTs.gif", text: "N24" },
+            { src: "https://xatimg.com/image/ECXUcEbyLoys.gif", text: "N25" },
+            { src: "https://i.imgur.com/URZrVbS.gif", text: "4" },
+            { src: "https://i.imgur.com/lCxtbpe.gif", text: "120" },
+            { src: "https://i.imgur.com/nFZeEd3.gif", text: "6" },
+            { src: "https://i.imgur.com/ieyxBC2.gif", text: "8" },
+            { src: "https://i.imgur.com/juxybOM.gif", text: "10" },
+            { src: "https://i.imgur.com/enzVIl6.gif", text: "12" },
+            { src: "https://i.imgur.com/20Z6W4G.gif", text: "13" },
+            { src: "https://i.imgur.com/JMybW1R.gif", text: "15" },
+            { src: "https://i.imgur.com/dfHuZOU.gif", text: "15 b" },
+            { src: "https://i.imgur.com/BLYLULP.gif", text: "18" },
+            { src: "https://i.imgur.com/b9MjvWj.gif", text: "19" },
+            { src: "https://i.imgur.com/F5YWKyI.gif", text: "22" },
+            { src: "https://i.imgur.com/7SQbkQ2.gif", text: "25" },
+            { src: "https://i.imgur.com/JT0vwGc.gif", text: "27" },
+            { src: "https://i.imgur.com/DNxXlDn.gif", text: "28" },
+            { src: "https://i.imgur.com/WdgZhk1.gif", text: "44" },
+            { src: "https://i.imgur.com/CRP3M6f.gif", text: "75" },
+            { src: "https://i.imgur.com/FBwG4Jv.gif", text: "83" },
+            { src: "https://i.imgur.com/vLDiRPU.gif", text: "42" },
+            { src: "https://i.imgur.com/rTMAkxe.gif", text: "49" },
+            { src: "https://i.imgur.com/4QhnV0Z.gif", text: "56" },
+            { src: "https://i.imgur.com/kdyj2aR.gif", text: "67" },
+            { src: "https://i.imgur.com/XJB0VXV.gif", text: "76" },
+            { src: "https://i.imgur.com/UznUqa7.gif", text: "98" },
+            { src: "https://i.imgur.com/XQIPzea.gif", text: "104" },
+            { src: "https://i.imgur.com/FsJ1IJf.gif", text: "109" },
+            { src: "https://i.imgur.com/h5CO20x.gif", text: "117" },
+            { src: "https://i.imgur.com/dfHuZOU.gif", text: "15 b" },
+            { src: "https://i.imgur.com/BLYLULP.gif", text: "18" },
+            { src: "https://xatimg.com/image/mc0FLaILSBjK.gif", text: "3" },
+            { src: "https://xatimg.com/image/JGURVl4CDD4k.gif", text: "5" },
+            { src: "https://xatimg.com/image/xQAwlOzrUDzJ.gif", text: "9" },
+            { src: "https://xatimg.com/image/bOR56EXtaoBA.gif", text: "19b" },
+            { src: "https://xatimg.com/image/dY279HRW0fUg.gif", text: "24" },
+            { src: "https://xatimg.com/image/8v9VT7DdRA0F.gif", text: "32" }
+          ]
+        };
+
+        const colorPalettes = {
+          "Pasteles": [
+            "#ffb3ba", "#ffdfba", "#ffffba", "#baffc9", "#bae1ff", "#d291ff",
+            "#ffc4c4", "#ffdec4", "#e2f0cb", "#b5ead7", "#c7ceea", "#f4c2c2",
+            "#fdfd96", "#ffb7b2", "#e2c4fa", "#c2f0f4"
+          ],
+          "Fríos": [
+            "#003366", "#2a52be", "#00a86b", "#40e0d0", "#afeeee", "#6495ed",
+            "#00008b", "#4169e1", "#1e90ff", "#87ceeb", "#00ced1", "#48d1cc",
+            "#20b2aa", "#5f9ea0", "#4682b4", "#00bfff"
+          ],
+          "Cálidos": [
+            "#ff2400", "#ff8c00", "#ffd700", "#fa8072", "#ff6347", "#dc143c",
+            "#b22222", "#ff4500", "#ff7f50", "#ffa500", "#e65100", "#ff8c69",
+            "#cd5c5c", "#f08080", "#e9967a", "#ff69b4"
+          ],
+          "Ocres": [
+            "#cc7722", "#b87333", "#cd7f32", "#c19a6b", "#996515", "#daa520",
+            "#d4af37", "#c7a317", "#b5a642", "#8a3324", "#e6c200", "#b8860b",
+            "#cd853f", "#8b4513", "#a0522d", "#d2691e"
+          ],
+          "Arena": [
+            "#c2b280", "#ecd599", "#deb887", "#d2b48c", "#f5deb3", "#ffebcd",
+            "#eedd82", "#c3b091", "#e6d690", "#fdf5e6", "#faebd7", "#ffe4c4",
+            "#ffe4b5", "#fff8dc", "#f0e68c", "#eed9b1"
+          ],
+          "Neón": [
+            "#ff00ff", "#00ffff", "#00ff00", "#ffff00", "#ff00aa", "#bfff00",
+            "#39ff14", "#ff073a", "#bc13fe", "#0ff0fc", "#ff1493", "#7fff00",
+            "#ff007f", "#00ffef", "#ccff00", "#f5008b"
+          ],
+          "Monocromáticos": [
+            "#ffffff", "#cccccc", "#999999", "#666666", "#333333", "#000000",
+            "#f2f2f2", "#e6e6e6", "#b3b3b3", "#808080", "#4d4d4d", "#1a1a1a",
+            "#0f0f0f", "#262626", "#737373", "#d9d9d9"
+          ],
+          "Naturaleza": [
+            "#2e8b57", "#3cb371", "#8fbc8f", "#556b2f", "#6b8e23", "#9acd32",
+            "#228b22", "#006400", "#4caf50", "#81c784", "#aed581", "#c8e6c9",
+            "#388e3c", "#2e7d32", "#1b5e20", "#33691e"
+          ]
+        };
+
+        const overlay = document.getElementById("portfolioOverlay");
+        const homeView = document.getElementById("home-view");
+        const galleryView = document.getElementById("gallery-view");
+        const galleryGrid = document.getElementById("gallery-grid");
+        const galleryTitleText = document.getElementById("gallery-title-text");
+        const btnBacks = overlay ? overlay.querySelectorAll(".back-btn") : [];
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxClose = document.getElementById("lightbox-close");
+        const nextImgBtn = document.getElementById("next-img");
+        const prevImgBtn = document.getElementById("prev-img");
+        const btnColores = document.getElementById("btn-colores");
+        const coloresView = document.getElementById("colores-view");
+        const toastNotification = document.getElementById("toast-notification");
+        const counterElement = document.getElementById("visit-counter");
+
+        if (!overlay || !homeView || !galleryView || !galleryGrid || !coloresView) return;
+
+        let currentCategory = "";
+        let currentImageIndex = 0;
+        let typingTimeout = null;
+        let toastTimeout = null;
+
+        // Navegación del sidebar
+        const navButtons = [
+          { id: "btn-pcback", cat: "pcback", title: "PCBACK" },
+          { id: "btn-pstyle", cat: "pstyle", title: "PSTYLE" },
+          { id: "btn-pcback-gif", cat: "pcback_gif", title: "PCBACK GIF" },
+          { id: "btn-pstyle-gif", cat: "pstyle_gif", title: "PSTYLE GIF" },
+          { id: "btn-sala", cat: "sala", title: "BACKGROUNDS" },
+          { id: "btn-gifs", cat: "gifs", title: "GIFS" }
+        ];
+
+        navButtons.forEach(function (btnInfo) {
+          const btn = document.getElementById(btnInfo.id);
+          if (btn) {
+            btn.addEventListener("click", function () {
+              openGallery(btnInfo.cat, btnInfo.title);
+            });
+          }
+        });
+
+        btnBacks.forEach(function (btn) {
+          btn.addEventListener("click", showHome);
+        });
+
+        // Renderiza las paletas de colores una sola vez
+        function renderColores() {
+          const container = document.getElementById("palettes-container");
+          if (!container || container.children.length > 0) return;
+
+          container.innerHTML = "";
+
+          function hexToRgb(hex) {
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            return "rgb(" + r + ", " + g + ", " + b + ")";
+          }
+
+          Object.keys(colorPalettes).forEach(function (category) {
+            const catDiv = document.createElement("div");
+            catDiv.className = "palette-category";
+
+            const title = document.createElement("h3");
+            title.innerText = category;
+            catDiv.appendChild(title);
+
+            const grid = document.createElement("div");
+            grid.className = "palette-grid";
+
+            colorPalettes[category].forEach(function (colorHex) {
+              const upperHex = colorHex.toUpperCase();
+              const colorBox = document.createElement("div");
+              colorBox.className = "color-box";
+              colorBox.title = "Clic para copiar HEX";
+
+              const swatch = document.createElement("div");
+              swatch.className = "color-swatch";
+              swatch.style.backgroundColor = colorHex;
+
+              const hexCode = document.createElement("div");
+              hexCode.className = "color-code-hex";
+              hexCode.innerText = upperHex;
+
+              const rgbCode = document.createElement("div");
+              rgbCode.className = "color-code-rgb";
+              rgbCode.innerText = hexToRgb(colorHex);
+
+              colorBox.appendChild(swatch);
+              colorBox.appendChild(hexCode);
+              colorBox.appendChild(rgbCode);
+              colorBox.addEventListener("click", function () {
+                copyToClipboard(upperHex);
+              });
+
+              grid.appendChild(colorBox);
+            });
+
+            catDiv.appendChild(grid);
+            container.appendChild(catDiv);
+          });
+        }
+
+        // Copia al portapapeles usando execCommand (compatible con iFrames)
+        function copyToClipboard(text) {
+          try {
+            const el = document.createElement("textarea");
+            el.value = text;
+            el.setAttribute("readonly", "");
+            el.style.position = "fixed";
+            el.style.opacity = "0";
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand("copy");
+            document.body.removeChild(el);
+
+            if (toastNotification) {
+              toastNotification.innerText = "¡Copiado! " + text;
+              toastNotification.classList.add("show");
+              clearTimeout(toastTimeout);
+              toastTimeout = setTimeout(function () {
+                toastNotification.classList.remove("show");
+              }, 2500);
+            }
+          } catch (err) {
+            console.error("No se pudo copiar el código de color:", err);
+          }
+        }
+
+        if (btnColores) {
+          btnColores.addEventListener("click", function () {
+            homeView.classList.add("portfolio-hidden");
+            galleryView.classList.remove("active");
+            coloresView.classList.add("active");
+            coloresView.scrollTop = 0;
+            renderColores();
+          });
+        }
+
+        function showHome() {
+          clearTimeout(typingTimeout);
+          galleryView.classList.remove("active");
+          coloresView.classList.remove("active");
+          setTimeout(function () {
+            homeView.classList.remove("portfolio-hidden");
+          }, 220);
+          galleryGrid.innerHTML = "";
+          currentCategory = "";
+        }
+
+        // Reinicia el portafolio a su pantalla principal cuando se cierra el overlay
+        window.__resetPortfolioView = function () {
+          clearTimeout(typingTimeout);
+          closeLightbox();
+          galleryView.classList.remove("active");
+          coloresView.classList.remove("active");
+          homeView.classList.remove("portfolio-hidden");
+          galleryGrid.innerHTML = "";
+          currentCategory = "";
+        };
+
+        function openGallery(category, title) {
+          currentCategory = category;
+          homeView.classList.add("portfolio-hidden");
+          coloresView.classList.remove("active");
+          galleryView.classList.add("active");
+          galleryView.scrollTop = 0;
+          galleryGrid.className = "gallery-grid";
+
+          if (category === "pstyle" || category === "pstyle_gif") {
+            galleryGrid.classList.add("pstyle-mode");
+          } else if (
+            category === "sala" ||
+            category === "pcback" ||
+            category === "pcback_gif"
+          ) {
+            galleryGrid.classList.add("sala-mode");
+          } else if (category === "gifs") {
+            galleryGrid.classList.add("gifs-mode");
+          }
+
+          renderItems(category);
+          typeTitle(title);
+        }
+
+        function renderItems(category) {
+          galleryGrid.innerHTML = "";
+          const items = galleryData[category] || [];
+          const fragment = document.createDocumentFragment();
+          const fallbackUrl =
+            category === "gifs"
+              ? "https://placehold.co/80x80/1a1a1a/777777?text=GIF"
+              : "https://placehold.co/400x225/1a1a1a/777777?text=Imagen";
+
+          items.forEach(function (item, index) {
+            const el = document.createElement("div");
+            el.className = "gallery-item";
+
+            const img = document.createElement("img");
+            img.loading = "lazy";
+            img.decoding = "async";
+            img.onerror = function () {
+              img.onerror = null;
+              img.src = fallbackUrl;
+            };
+
+            if (category === "gifs") {
+              img.src = item.src;
+              img.alt = item.text;
+              const caption = document.createElement("div");
+              caption.className = "item-caption";
+              caption.innerText = item.text;
+              el.appendChild(img);
+              el.appendChild(caption);
+            } else {
+              img.src = item;
+              img.alt = "Diseño " + category + " " + (index + 1);
+              el.appendChild(img);
+              el.addEventListener("click", function () {
+                openLightbox(index);
+              });
+            }
+
+            fragment.appendChild(el);
+          });
+
+          galleryGrid.appendChild(fragment);
+        }
+
+        function typeTitle(text) {
+          if (!galleryTitleText) return;
+          galleryTitleText.innerText = "";
+          clearTimeout(typingTimeout);
+          let i = 0;
+
+          function type() {
+            if (i < text.length) {
+              galleryTitleText.innerText += text.charAt(i);
+              i += 1;
+              typingTimeout = setTimeout(type, 350);
+            } else {
+              typingTimeout = setTimeout(function () {
+                typeTitle(text);
+              }, 5000);
+            }
+          }
+
+          type();
+        }
+
+        // Lightbox
+        function openLightbox(index) {
+          if (!lightbox) return;
+          currentImageIndex = index;
+          updateLightboxImage();
+          lightbox.classList.add("open");
+        }
+
+        function closeLightbox() {
+          if (lightbox) {
+            lightbox.classList.remove("open");
+          }
+        }
+
+        function updateLightboxImage() {
+          const items = galleryData[currentCategory];
+          if (!items || !lightboxImg) return;
+          const item = items[currentImageIndex];
+          lightboxImg.src = typeof item === "string" ? item : item.src;
+        }
+
+        function nextImage() {
+          const items = galleryData[currentCategory];
+          if (!items) return;
+          currentImageIndex = (currentImageIndex + 1) % items.length;
+          updateLightboxImage();
+        }
+
+        function prevImage() {
+          const items = galleryData[currentCategory];
+          if (!items) return;
+          currentImageIndex = (currentImageIndex - 1 + items.length) % items.length;
+          updateLightboxImage();
+        }
+
+        if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+        if (nextImgBtn) {
+          nextImgBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            nextImage();
+          });
+        }
+        if (prevImgBtn) {
+          prevImgBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            prevImage();
+          });
+        }
+        if (lightbox) {
+          lightbox.addEventListener("click", function (e) {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
+
+        // Navegación con teclado dentro de la galería y lightbox
+        document.addEventListener("keydown", function (e) {
+          const isPortfolioOpen =
+            typeof window.__isPortfolioOpen === "function" &&
+            window.__isPortfolioOpen();
+          if (!isPortfolioOpen) return;
+
+          if (lightbox && lightbox.classList.contains("open")) {
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowRight") nextImage();
+            if (e.key === "ArrowLeft") prevImage();
+            return;
+          }
+
+          if (e.key === "Escape") {
+            if (
+              galleryView.classList.contains("active") ||
+              coloresView.classList.contains("active")
+            ) {
+              showHome();
+            } else if (typeof window.__closePortfolio === "function") {
+              window.__closePortfolio();
+            }
+          }
+        });
+
+        // Contador de visitas global
+        fetch("https://api.counterapi.dev/v1/takis_portfolio_xat/visits/up")
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (data) {
+            if (counterElement && data && typeof data.count !== "undefined") {
+              counterElement.innerText = data.count;
+            }
+          })
+          .catch(function (error) {
+            console.error("Error al cargar el contador global:", error);
+            if (counterElement) counterElement.innerText = "---";
+          });
+      } catch (err) {
+        console.error("Error al inicializar la galería/portafolio:", err);
+      }
+    })();
+  </script>
+</body>
+</html>
